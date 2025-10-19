@@ -21,12 +21,12 @@ class ModernToDo:
         self._build_ui()
 
     def _build_ui(self):
-        # HEADER
+
         header = tk.Frame(self.root, bg="#ffffff", pady=15)
         header.pack(fill="x")
         tk.Label(header, text="🗂️  Modern To-Do Manager", font=self.font_title, bg="#ffffff", fg="#1e293b").pack()
 
-        # NEW TASK AREA
+
         new_frame = tk.Frame(self.root, bg="#f9fafb", pady=10)
         new_frame.pack(fill="x", padx=20)
 
@@ -48,7 +48,7 @@ class ModernToDo:
                             font=self.font_bold, command=self._add_task)
         add_btn.grid(row=0, column=6, ipadx=8, padx=(10,0))
 
-        # FILTER AREA
+
         filter_frame = tk.Frame(self.root, bg="#ffffff", pady=10)
         filter_frame.pack(fill="x", padx=20, pady=(5,5))
 
@@ -70,7 +70,7 @@ class ModernToDo:
                      width=10, state="readonly").grid(row=0, column=5, padx=(6,0))
         self.filter_status.trace_add("write", lambda *a: self._refresh_view())
 
-        # TABLE
+
         table_frame = tk.Frame(self.root, bg="#f9fafb")
         table_frame.pack(fill="both", expand=True, padx=20, pady=(5,5))
 
@@ -88,7 +88,7 @@ class ModernToDo:
         self.tree.tag_configure("done", foreground="#6b7280", font=("Segoe UI", 10, "overstrike"))
         self.tree.tag_configure("pending", foreground="#111827", font=("Segoe UI", 10))
 
-        # BUTTONS
+
         btn_frame = tk.Frame(self.root, bg="#f9fafb", pady=8)
         btn_frame.pack(fill="x", padx=20)
 
@@ -104,16 +104,16 @@ class ModernToDo:
         make_btn("🔄 Refresh", "#10b981", self._refresh_view).pack(side="right", padx=6)
 
 
-        # STATS
+
         stats_frame = tk.Frame(self.root, bg="#ffffff", pady=12)
         stats_frame.pack(fill="x", padx=20, pady=(8,12))
         self.stats_label = tk.Label(stats_frame, text="", bg="#ffffff", fg="#374151", font=self.font_bold)
         self.stats_label.pack(anchor="center")
 
-        # double click edit
+
         self.tree.bind("<Double-1>", lambda e: self._edit_task())
 
-    # ========== LOGIC ==========
+
     def _add_task(self):
         text = self.task_var.get().strip()
         if not text:
